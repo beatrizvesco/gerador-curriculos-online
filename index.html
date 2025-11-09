@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Currículos Online - Profissional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-file-earmark-person-fill me-2"></i>Gerador de Currículos Profissional
+            </a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4 text-primary">Crie Seu Currículo Agora!</h1>
+        
+        <form id="curriculumForm" action="processa.php" method="POST">
+
+            <!-- 1. Dados Pessoais -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="card-title text-primary"><i class="bi bi-person-circle me-2"></i>1. Dados Pessoais</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nome" class="form-label"><i class="bi bi-file-text-fill me-1"></i> Nome Completo</label>
+                            <input type="text" class="form-control form-control-lg" id="nome" name="nome" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="dataNasc" class="form-label"><i class="bi bi-calendar me-1"></i> Data de Nascimento</label>
+                            <input type="date" class="form-control form-control-lg" id="dataNasc" name="dataNasc" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="idade" class="form-label"><i class="bi bi-info-circle me-1"></i> Idade</label>
+                            <input type="number" class="form-control form-control-lg" id="idade" name="idade" readonly aria-readonly="true">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label"><i class="bi bi-envelope-fill me-1"></i> E-mail</label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefone" class="form-label"><i class="bi bi-telephone-fill me-1"></i> Telefone</label>
+                            <input type="tel" class="form-control form-control-lg" id="telefone" name="telefone" placeholder="(99) 99999-9999">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="endereco" class="form-label"><i class="bi bi-house-door-fill me-1"></i> Endereço</label>
+                            <input type="text" class="form-control form-control-lg" id="endereco" name="endereco">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="cidadeEstado" class="form-label"><i class="bi bi-pin-map-fill me-1"></i> Cidade/Estado</label>
+                            <input type="text" class="form-control form-control-lg" id="cidadeEstado" name="cidadeEstado">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="linkedin" class="form-label"><i class="bi bi-linkedin me-1"></i> Link do LinkedIn</label>
+                            <input type="url" class="form-control form-control-lg" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/seu_perfil">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Resumo Profissional -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="card-title text-primary"><i class="bi bi-bullseye me-2"></i>2. Resumo Profissional / Objetivo</h5>
+                </div>
+                <div class="card-body">
+                    <label for="resumo" class="form-label"><i class="bi bi-journals me-1"></i> Resumo Profissional</label>
+                    <textarea class="form-control form-control-lg" id="resumo" name="resumo" rows="4" maxlength="300"></textarea>
+                    <div class="form-text">Foque em suas principais qualificações e objetivos.</div>
+                    <div class="text-muted small mt-1"><span id="resumo-contador">0</span>/300 caracteres</div>
+                </div>
+            </div>
+
+            <!-- 3. Experiências Profissionais -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-4">
+                    <h5 class="card-title text-primary mb-0"><i class="bi bi-briefcase-fill me-2"></i>3. Experiências Profissionais</h5>
+                    <button type="button" class="btn btn-primary btn-sm rounded-circle shadow-sm" id="addExperiencia" title="Adicionar Experiência">
+                        <i class="bi bi-plus fs-5"></i> 
+                    </button>
+                </div>
+                <div class="card-body" id="experienciaContainer">
+                    <div class="experiencia mb-3 p-3 border rounded bg-light">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="cargo_1" class="form-label">Cargo/Função</label>
+                                <input type="text" class="form-control" id="cargo_1" name="experiencias[1][cargo]">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="empresa_1" class="form-label">Nome da Empresa</label>
+                                <input type="text" class="form-control" id="empresa_1" name="experiencias[1][empresa]">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="periodo_inicio_1" class="form-label">Data Início</label>
+                                <input type="month" class="form-control" id="periodo_inicio_1" name="experiencias[1][periodo_inicio]">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="periodo_fim_1" class="form-label">Data Fim</label>
+                                <input type="month" class="form-control" id="periodo_fim_1" name="experiencias[1][periodo_fim]">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="atual_1" name="experiencias[1][atual]">
+                                    <label class="form-check-label" for="atual_1">
+                                        Atual
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="atividades_1" class="form-label">Principais Atividades/Descrição </label>
+                                <textarea class="form-control" id="atividades_1" name="experiencias[1][atividades]" rows="3" maxlength="500"></textarea>
+                                <div class="form-text">Liste suas principais responsabilidades e conquistas.</div>
+                                <div class="text-muted small mt-1"><span id="atividades_1-contador">0</span>/500 caracteres</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Formação Acadêmica -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-4">
+                    <h5 class="card-title text-primary mb-0"><i class="bi bi-mortarboard-fill me-2"></i>4. Formação Acadêmica</h5>
+                    <button type="button" class="btn btn-primary btn-sm rounded-circle shadow-sm" id="addFormacao" title="Adicionar Formação">
+                        <i class="bi bi-plus fs-5"></i> 
+                    </button>
+                </div>
+                <div class="card-body" id="formacaoContainer">
+                    <div class="formacao mb-3 p-3 border rounded bg-light">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="curso_1" class="form-label">Curso</label>
+                                <input type="text" class="form-control form-control-lg" id="curso_1" name="formacoes[1][curso]">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="instituicao_1" class="form-label">Instituição</label>
+                                <input type="text" class="form-control form-control-lg" id="instituicao_1" name="formacoes[1][instituicao]">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="status_1" class="form-label">Status</label>
+                                <select class="form-select form-select-lg" id="status_1" name="formacoes[1][status]">
+                                    <option value="Concluido">Concluído</option>
+                                    <option value="Em Andamento">Em Andamento</option>
+                                    <option value="Interrompido">Interrompido</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="anoConclusao_1" class="form-label">Ano de Conclusão</label>
+                                <input type="number" class="form-control form-control-lg" id="anoConclusao_1" name="formacoes[1][anoConclusao]" placeholder="Ex: 2024" min="1900" step="1" inputmode="numeric">
+                                <div class="form-text">Insira apenas o ano. </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Habilidades e Idiomas -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="card-title text-primary"><i class="bi bi-tools me-2"></i>5. Habilidades e Idiomas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="habilidades" class="form-label">Habilidades Técnicas</label>
+                        <input type="text" class="form-control form-control-lg" id="habilidades" name="habilidades" placeholder="Ex: HTML, CSS, JavaScript, PHP, MySQL">
+                    </div>
+                    <div class="mb-3">
+                        <label for="idiomas" class="form-label">Idiomas</label>
+                        <input type="text" class="form-control form-control-lg" id="idiomas" name="idiomas" placeholder="Ex: Inglês Avançado, Espanhol Básico">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de submissão -->
+            <div class="d-grid gap-2 mb-5">
+                <button type="submit" class="btn btn-primary btn-lg shadow-lg">
+                    <i class="bi bi-file-earmark-arrow-down-fill me-2"></i> Gerar Currículo
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

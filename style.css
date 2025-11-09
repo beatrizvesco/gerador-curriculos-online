@@ -1,0 +1,232 @@
+/* ========== ESTILOS GERAIS ========== */
+
+body {
+    font-family: 'Roboto', 'Arial', sans-serif;
+    background-color: #f8f9fa !important;
+}
+
+.btn-primary, .bg-primary {
+    background-color: #0d6efd !important;
+}
+
+
+/* ========== FORMULÁRIO ========== */
+
+/* Efeito de hover nos cards */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+}
+
+/* Botão de adicionar (+) */
+#addExperiencia {
+    border: none;
+    line-height: 1;
+}
+
+/* Blocos dinâmicos */
+.experiencia {
+    border-left: 5px solid var(--bs-primary) !important;
+}
+
+
+/* ========== CURRÍCULO GERADO ========== */
+
+/* Container principal do CV */
+.cv-container {
+    width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+    background-color: #fff;
+}
+
+/* Cabeçalho do CV */
+.header-cv {
+    background-color: #0d6efd;
+    color: white;
+    padding: 20px;
+    margin: -30px -30px 20px -30px;
+}
+
+.header-cv h1 {
+    margin: 0;
+    font-size: 2.2em;
+}
+
+/* Seções do CV */
+.section {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0d6efd;
+}
+
+.section h2 {
+    color: #0d6efd;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+/* Itens de experiência */
+.experiencia-item {
+    margin-bottom: 15px;
+    border-left: 3px solid #0d6efd;
+    padding-left: 10px;
+}
+
+.experiencia-item h4 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #343a40;
+}
+
+.experiencia-item .periodo {
+    margin: 0;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.experiencia-item .atividades-lista {
+    margin-top: 5px;
+    padding-left: 20px;
+    font-size: 0.9em;
+}
+
+/* Formação acadêmica */
+.formacao-item {
+    margin-bottom: 15px;
+}
+
+.ano-conclusao {
+    font-size: 0.9em;
+}
+
+/* Elementos gerais */
+.idade {
+    font-weight: 400;
+    font-size: 0.6em;
+    margin-left: .4rem;
+}
+
+ul {
+    list-style-type: disc;
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Seção de contato */
+.contact {
+    margin-top: 8px;
+}
+
+.contact p {
+    margin: 2px 0;
+    font-size: 0.9em;
+}
+
+.contact .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    font-size: 0.95em;
+    color: #343a40;
+}
+
+.contact .contact-item svg {
+    width: 1.05em;
+    height: 1.05em;
+    flex: 0 0 auto;
+    fill: currentColor;
+}
+
+.contact-line {
+    color: #fff;
+    font-weight: 600;
+    margin: 6px 0 0 0;
+    font-size: 0.95em;
+}
+
+.contact-line .contact-value {
+    color: inherit;
+    font-weight: 600;
+}
+
+.contact-line svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    margin-right: 6px;
+    fill: currentColor;
+}
+
+
+/* ========== BOTÃO IMPRIMIR ========== */
+
+.print-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #fff;
+    color: #0d6efd;
+    border: 1px solid #0d6efd;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+.print-btn:hover {
+    background: #0d6efd;
+    color: #fff;
+}
+
+
+/* ========== ACESSIBILIDADE ========== */
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+
+/* ========== MEDIA QUERIES ========== */
+
+@media (max-width: 480px) {
+    .contact-grid {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .print-btn {
+        top: 10px;
+        right: 10px;
+        padding: 6px 8px;
+    }
+}
+
+@media print {
+    .cv-container {
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        box-shadow: none;
+        border: none;
+    }
+    
+    .print-btn {
+        display: none !important;
+    }
+}
